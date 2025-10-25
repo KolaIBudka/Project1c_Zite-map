@@ -3,22 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Яндекс Карты - Интеграция</title>
+    <title>Яндекс Карты - Поиск мест</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="container">
         <header class="header">
-            <h1>Интеграция Яндекс Карт</h1>
-            <p>Простое отображение карты для начала работы</p>
+            <h1>Яндекс Карты с поиском</h1>
+            <p>Найдите интересующие вас места на карте</p>
         </header>
         
         <main class="main-content">
+            <div class="search-panel">
+                <div class="search-form">
+                    <input type="text" id="search-input" placeholder="Введите адрес или название места...">
+                    <button id="search-btn">Найти</button>
+                    <button id="clear-btn">Очистить</button>
+                </div>
+                <div class="search-results" id="search-results">
+                    <!-- Здесь будут отображаться результаты поиска -->
+                </div>
+            </div>
+            
             <div id="map" class="map-container"></div>
         </main>
         
         <footer class="footer">
-            <p>© 2024 Яндекс Карты интеграция</p>
+            <p>© 2024 Яндекс Карты с поиском мест</p>
         </footer>
     </div>
 
