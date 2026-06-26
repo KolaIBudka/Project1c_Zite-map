@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Яндекс Карты</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login-page" class="login-page">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1>Вход в систему</h1>
+                    <p>Яндекс Карты с расширенным функционалом</p>
+                </div>
+
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required placeholder="Введите ваш email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Пароль:</label>
+                        <input type="password" id="password" name="password" required placeholder="Введите пароль">
+                    </div>
+
+                    <div id="login-error" class="error-message" style="display: none;"></div>
+
+                    <button type="submit" class="login-btn">Войти</button>
+                </form>
+
+                <div class="demo-accounts">
+                    <h3>Быстрый вход (демо-аккаунты):</h3>
+                    <div class="demo-buttons">
+                        <button class="quick-login-btn admin-btn" data-account="admin">
+                            Войти как Администратор
+                        </button>
+                        <button class="quick-login-btn user-btn" data-account="user">
+                            Войти как Пользователь
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-info">
+                    <p><strong>Администратор:</strong> admin@mapapp.com / admin123</p>
+                    <p><strong>Пользователь:</strong> user@mapapp.com / user123</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="app-page" style="display: none;">
+            <!-- Сюда будет загружено основное приложение -->
+        </div>
+    </div>
+
+    <!-- Подключаем Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
+
+
+
+z1vhIn5vBayGJcNk

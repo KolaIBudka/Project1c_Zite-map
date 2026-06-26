@@ -1,0 +1,616 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+}
+
+.app {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header styles */
+.header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.header-title h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+    background: linear-gradient(45deg, #4CAF50, #2196F3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header-title p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    color: #ecf0f1;
+}
+
+.user-section {
+    display: flex;
+    align-items: center;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.logout-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.logout-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    margin-bottom: 1rem;
+    position: relative;
+    height: calc(100vh - 140px);
+    min-height: 600px;
+}
+
+/* Карта */
+#map-container {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.map-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.map-coordinates {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: monospace;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* ========= ВЫДВИЖНАЯ ПАНЕЛЬ ПОИСКА ========= */
+.search-drawer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 30;
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.search-toggle-btn {
+    width: 48px;
+    height: 48px;
+    background: rgba(44, 62, 80, 0.25);
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 24px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-toggle-btn:hover {
+    background: rgba(44, 62, 80, 0.4);
+    transform: scale(1.05);
+}
+
+.search-panel-drawer {
+    max-width: 0;
+    overflow: hidden;
+    transition: max-width 0.4s ease-out;
+    background: rgba(44, 62, 80, 0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    margin-left: 0;
+}
+
+.search-panel-drawer.open {
+    max-width: 450px;
+    margin-left: 12px;
+}
+
+.search-panel-content {
+    width: 420px;
+    padding: 16px;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    background: white;
+}
+
+.search-btn, .clear-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.search-btn {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+}
+
+.clear-btn {
+    background: linear-gradient(45deg, #f44336, #d32f2f);
+    color: white;
+}
+
+.search-btn:hover, .clear-btn:hover {
+    transform: translateY(-2px);
+}
+
+.search-results {
+    max-height: 300px;
+    overflow-y: auto;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.result-item {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.result-item:hover {
+    background: #e3f2fd;
+    transform: translateX(5px);
+}
+
+.result-name {
+    font-weight: bold;
+    margin-bottom: 4px;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.result-address {
+    color: #7f8c8d;
+    font-size: 11px;
+}
+
+/* ========= БЛОК КНОПОК УПРАВЛЕНИЯ (внизу справа) ========= */
+.map-controls-overlay {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-icon-btn {
+    width: 44px;
+    height: 44px;
+    background: rgba(44, 62, 80, 0.25);
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.control-icon-btn:hover {
+    background: rgba(44, 62, 80, 0.4);
+    transform: scale(1.05);
+}
+
+.control-icon-btn::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 55px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.control-icon-btn:hover::before {
+    opacity: 1;
+}
+
+.control-icon-btn.active {
+    background: linear-gradient(45deg, #27ae60, #229954);
+}
+
+/* ========= ПАНЕЛЬ ИЗБРАННОГО (только избранное, не трогаем кнопки внизу) ========= */
+.favorites-drawer {
+    position: absolute;
+    top: 90px;
+    right: 20px;
+    z-index: 30;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row-reverse;
+    gap: 0;
+}
+
+.favorites-panel-drawer {
+    max-width: 0;
+    overflow: hidden;
+    transition: max-width 0.4s ease-out;
+    background: rgba(44, 62, 80, 0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    margin-right: 0;
+}
+
+.favorites-panel-drawer.open {
+    max-width: 200px;
+    margin-right: 12px;
+}
+
+.favorites-panel-content {
+    width: 180px;
+    padding: 12px;
+}
+
+.favorites-title {
+    color: white;
+    font-size: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.favorite-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.favorite-icon-btn {
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.favorite-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(3px);
+}
+
+.favorites-toggle-btn {
+    width: 48px;
+    height: 48px;
+    background: rgba(44, 62, 80, 0.25);
+    backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 24px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.favorites-toggle-btn:hover {
+    background: rgba(44, 62, 80, 0.4);
+    transform: scale(1.05);
+}
+
+.favorites-toggle-btn::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 55px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.favorites-toggle-btn:hover::before {
+    opacity: 1;
+}
+
+/* ========= КАРТОЧКА РЕСТОРАНА ========= */
+.custom-balloon {
+    max-width: 280px;
+    font-family: 'Arial', sans-serif;
+}
+
+.custom-balloon h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+.custom-balloon p {
+    margin: 5px 0;
+    font-size: 12px;
+    color: #555;
+}
+
+.booking-btn {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: linear-gradient(45deg, #0088cc, #006699);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.booking-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 136, 204, 0.3);
+}
+
+.phone-link {
+    text-decoration: none;
+    color: #0066cc;
+}
+
+.phone-link:hover {
+    text-decoration: underline;
+}
+
+/* Футер */
+.footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 0.8rem 0;
+    margin-top: auto;
+    border-top: 3px solid #4CAF50;
+    font-size: 12px;
+}
+
+/* Стили балуна Яндекс.Карт */
+.ymaps-2-1-79-balloon {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 16px !important;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .search-panel-drawer.open {
+        max-width: 320px;
+    }
+    
+    .search-panel-content {
+        width: 300px;
+        padding: 12px;
+    }
+    
+    .control-icon-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .favorites-drawer {
+        top: 80px;
+    }
+    
+    .favorites-panel-drawer.open {
+        max-width: 160px;
+    }
+    
+    .favorites-panel-content {
+        width: 150px;
+        padding: 10px;
+    }
+    
+    .header-title h1 {
+        font-size: 1.4rem;
+    }
+    
+    .main-content {
+        height: calc(100vh - 120px);
+    }
+}
+
+/* Модальное окно меню */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    margin-bottom: 16px;
+    color: #2c3e50;
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.menu-item {
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+.menu-item-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.menu-item-name {
+    font-size: 15px;
+}
+
+.menu-item-price {
+    color: #27ae60;
+}
+
+.menu-item-details {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.modal-content button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 4px 0;
+    width: 100%;
+}
+
+.modal-content button.booking-btn {
+    background: linear-gradient(45deg, #0088cc, #006699);
+    color: white;
+}
+
+.modal-content button:last-child {
+    background: #e74c3c;
+    color: white;
+}
+
+.modal-content button:hover {
+    transform: translateY(-2px);
+}
